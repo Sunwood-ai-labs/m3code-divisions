@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="180" viewBox="0 0 840 180">
+<rect width="840" height="180" rx="24" fill="#121b33"/>
+<g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#ffd166" d="M55 68l13 13 13-22 13 22 13-13-6 36H61zM63 115h36"/>
+<path stroke="#bd97ff" d="M139 56v68m19-10q0-23 21-23t21 23"/><circle cx="179" cy="73" r="11" stroke="#bd97ff"/>
+<path fill="#bd97ff" d="M204 57l4 9 10 1-8 7 2 10-8-5-9 5 2-10-8-7 11-1z"/>
+<path stroke="#60a5fa" d="M247 56v68m20-53h35m-35 19h24m-24 19h35"/>
+</g><text x="356" y="106" font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="#f1f5ff">M3 Code Divisions</text></svg>

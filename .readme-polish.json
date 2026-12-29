@@ -1,0 +1,21 @@
+{
+  "readmes": [
+    "README.md",
+    "README.ja.md"
+  ],
+  "header": "assets/header.svg",
+  "badges": [
+    {
+      "image": "https://img.shields.io/badge/status-local_candidate-7452bf",
+      "link": "https://github.com/Sunwood-ai-labs/m3code-divisions"
+    },
+    {
+      "image": "https://img.shields.io/badge/Python-3.12-27639d",
+      "link": "https://www.python.org/downloads/"
+    },
+    {
+      "image": "https://img.shields.io/badge/Node.js-24-326c44",
+      "link": "https://nodejs.org/"
+    }
+  ]
+}
