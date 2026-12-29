@@ -53,7 +53,13 @@ The flags crown, director, purple, status, blue and ledger control the crown, pe
 
 ## 🧪 Check locally
 
-Set EMPTY_DIRECTORY to a fresh absolute directory. The Node 24 test uses a simulated file. Full app behavior and wallpaper compatibility remain unverified.
+Set EMPTY_DIRECTORY to a fresh absolute directory. The Node 24 test uses a simulated file. Full app behavior remains unverified.
+
+## 🎬 Wallpaper compatibility
+
+We tested the roles patch `29ba983` with the video wallpaper patch `f3b0a34` in both orders, with and without an existing wallpaper script. All four file tests covered dry run, application, reapplication, restoring one patch while retaining the other, and byte-for-byte restoration of the original files.
+
+At 390 px, we loaded the saved web builds in a local test page with isolated sidebar components and fictional data. Mobile video played, the initial still image loaded, and one purple and two blue stripes appeared. Opening the list hid the conversation. Both the close button and a tap on the backdrop returned to it. The script fixture used two separately generated sample images. We did not test timed image rotation or the full upstream app.
 
 ```sh
 node test.mjs
