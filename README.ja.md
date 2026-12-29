@@ -4,7 +4,7 @@
 
 <h1>M3 Code Divisions</h1>
 
-<p><a href="https://github.com/Sunwood-ai-labs/m3code-divisions"><img src="https://img.shields.io/badge/status-local_candidate-7452bf" alt="Local candidate"></a> <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.12-27639d" alt="Python 3.12"></a> <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24-326c44" alt="Node.js 24"></a></p>
+<p><a href="https://github.com/Sunwood-ai-labs/m3code-divisions/actions/workflows/ci.yml"><img src="https://github.com/Sunwood-ai-labs/m3code-divisions/actions/workflows/ci.yml/badge.svg?branch=main" alt="Role checks"></a> <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.12-27639d" alt="Python 3.12"></a> <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24-326c44" alt="Node.js 24"></a></p>
 
 <p><a href="README.md"><img src="https://img.shields.io/badge/English-263554" alt="English"></a> <a href="README.ja.md"><img src="https://img.shields.io/badge/日本語-6745a1" alt="日本語"></a></p>
 
@@ -34,7 +34,16 @@ python -B patch.py apply "$SOURCE" --only blue ledger
 python -B patch.py restore "$SOURCE"
 ```
 
-適用後にアプリをビルドします。安全なコンテキストでファイル選択に対応するブラウザを使い、Open local roles から[架空の台帳](divisions.example.json)を開きます。実データは配信先やリポジトリの外に保管してください。Disconnect roles で切断します。
+適用後は[対応版のビルド定義](https://github.com/pingdotgg/t3code/blob/b04a1049af3a1d33ac37f7da6d01d90894575278/package.json)に合わせ、上流のルートで pnpm 12.14.0 を使って `pnpm install --frozen-lockfile`、`pnpm run build` の順に実行します。復元後も再ビルドしてください。
+
+## 🔎 自分の台帳を作る
+
+[サンプル](divisions.example.json)のIDは架空です。実際のIDと一致しない行にはアイコンも色も付きません。
+
+1. 台帳をリポジトリと配信フォルダーの外に私用コピーし、不要な行を削除します。
+2. 自分が閲覧できる対象をローカル開発画面で開き、ブラウザーの開発者ツールのソースで `SidebarThreadRow.tsx` の `useDivisionStripe` 呼び出しにブレークポイントを置きます。対象行を再描画し、タイトルで行を確認して、`thread.environmentId`、`thread.projectId`、`thread.id` だけを順に私用コピーの2〜4列目へ転記します。表示名やパスは使いません。
+3. ワークスペースは `DivisionWorkspaceIcon` で `group.memberProjects` が1件のとき、その要素の `environmentId` と `id` を2・3列目に使います。4列目は付けません。確認後はブレークポイントを外して実行を再開し、オブジェクト全体や認証情報を保存・共有しないでください。
+4. UTF-8のJSONで保存し、ファイル選択に対応する安全なコンテキストで **Open local roles** から私用コピーを選びます。対象行の表示を確認し、切断には **Disconnect roles** を使います。
 
 ## 🎛️ 台帳の更新
 

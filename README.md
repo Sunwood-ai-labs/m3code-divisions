@@ -4,7 +4,7 @@
 
 <h1>M3 Code Divisions</h1>
 
-<p><a href="https://github.com/Sunwood-ai-labs/m3code-divisions"><img src="https://img.shields.io/badge/status-local_candidate-7452bf" alt="Local candidate"></a> <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.12-27639d" alt="Python 3.12"></a> <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24-326c44" alt="Node.js 24"></a></p>
+<p><a href="https://github.com/Sunwood-ai-labs/m3code-divisions/actions/workflows/ci.yml"><img src="https://github.com/Sunwood-ai-labs/m3code-divisions/actions/workflows/ci.yml/badge.svg?branch=main" alt="Role checks"></a> <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.12-27639d" alt="Python 3.12"></a> <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24-326c44" alt="Node.js 24"></a></p>
 
 <p><a href="README.md"><img src="https://img.shields.io/badge/English-263554" alt="English"></a> <a href="README.ja.md"><img src="https://img.shields.io/badge/日本語-6745a1" alt="日本語"></a></p>
 
@@ -34,7 +34,16 @@ python -B patch.py apply "$SOURCE" --only blue ledger
 python -B patch.py restore "$SOURCE"
 ```
 
-Build the app after patching. In a secure context with file picker support, select Open local roles and choose the [fictional ledger](divisions.example.json). Keep private files outside the repository and served folders. Select Disconnect roles to stop.
+After applying the patch, follow the [pinned build definition](https://github.com/pingdotgg/t3code/blob/b04a1049af3a1d33ac37f7da6d01d90894575278/package.json). From the upstream root with pnpm 12.14.0, run `pnpm install --frozen-lockfile` followed by `pnpm run build`. Rebuild after restoring too.
+
+## 🔎 Set up a private ledger
+
+The [sample](divisions.example.json) uses fictional IDs. Rows that do not match your IDs show no role icon or stripe.
+
+1. Copy the sample outside the repository and all served folders. Remove unused rows.
+2. Open an authorized thread in a local development build. In browser DevTools Sources, break at the `useDivisionStripe` call in `SidebarThreadRow.tsx`. Trigger a row render and confirm the title. Copy only `thread.environmentId`, `thread.projectId` and `thread.id` into columns 2–4 of the private row, in that order. Display names and paths will not match.
+3. For a workspace, inspect `group.memberProjects` in `DivisionWorkspaceIcon`. When it has exactly one member, use that member’s `environmentId` and `id` in columns 2 and 3. Omit column 4. Remove breakpoints and resume execution. Never save or share entire objects or credentials.
+4. Save as UTF-8 JSON. In a secure context with file picker support, select **Open local roles** and choose your private copy. Check the intended rows. Select **Disconnect roles** to stop.
 
 ## 🎛️ Update roles
 
