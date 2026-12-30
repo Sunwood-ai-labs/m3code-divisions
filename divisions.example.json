@@ -1,7 +1,16 @@
 [
   ["ceo", "demo", "board"],
+  ["division", "demo", "studio", "Design"],
   ["director", "demo", "studio"],
   ["lead", "demo", "studio", "reviews"],
   ["pm", "demo", "studio", "schedule"],
-  ["pm", "demo", "studio", "delivery"]
+  ["pm", "demo", "studio", "delivery"],
+  ["division", "demo", "atlas", "Design", "palette"],
+  ["pm", "demo", "atlas", "mockups"],
+  ["division", "demo", "library", "Design", "book"],
+  ["division", "demo", "lab", "Engineering"],
+  ["director", "demo", "lab"],
+  ["lead", "demo", "lab", "planning"],
+  ["division", "demo", "tools", "Engineering", "code"],
+  ["pm", "demo", "tools", "build"]
 ]

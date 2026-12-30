@@ -39,7 +39,8 @@ def run(source, parent):
     if not parent.is_absolute() or ".." in parent.parts:
         raise ValueError("expected absolute test directory")
     tests = fresh(parent, "division-tests")
-    for option in (*mod.FEATURES, "all", "guard"):
+    migration = ("upgrade", "legacy-restore", "tamper") if len(sys.argv) > 3 else ()
+    for option in (*mod.FEATURES, "all", "guard", *migration):
         case = fresh(tests, option)
         for rel in mod.HASHES:
             folder = case
@@ -71,13 +72,47 @@ def run(source, parent):
             assert target.read_bytes() == original
             print("guard: traversal, relative root, simulated links rejected")
             continue
-        flags = set(mod.FEATURES) if option == "all" else {option}
+        if option in ("upgrade", "legacy-restore", "tamper"):
+            previous = Path(sys.argv[3])
+            import subprocess
+            subprocess.run([sys.executable, "-I", "-B", str(previous / "patch.py"),
+                            "apply", str(case), "--only", "blue", "ledger"], check=True, timeout=15)
+            if option == "tamper":
+                icon = case / mod.ICON
+                data = icon.read_bytes().replace(b"Open local roles", b"Modified roles")
+                icon.write_bytes(data)
+                snapshot = {rel: (case / rel).read_bytes() for rel in mod.HASHES}
+                rejected(lambda: mod.change(case, set(mod.FEATURES)))
+                assert snapshot == {rel: (case / rel).read_bytes() for rel in mod.HASHES}
+                print("modified legacy patch rejected, all files unchanged")
+                continue
+            if option == "legacy-restore":
+                mod.change(case, set())
+                for rel in mod.HASHES:
+                    assert (case / rel).read_bytes() == (source / rel).read_bytes()
+                print("legacy patch restored")
+                continue
+        flags = set(mod.FEATURES) if option in ("all", "upgrade") else {option}
         mod.change(case, flags)
         changed = target.read_bytes()
         assert changed != original
-        assert changed.count(b"motion-safe:animate-spin") == (2 if "status" in flags else 0)
+        assert changed.count(b"motion-safe:animate-spin") == (3 if "status" in flags else 0)
+        bar = (case / mod.BAR).read_text(encoding="utf8")
+        assert bar.count("<SidebarChromeHeader ") == 1
+        assert bar.count("{!isMobile && sidebarChrome}") == 1
+        assert bar.count("{isMobile && sidebarChrome}") == 1
+        assert "<SidebarTrigger" not in bar
+        assert bar.count("<SidebarThreadHeader") == bar.count("<DivisionPicker") == 1
+        for handler in ("onNewProject", "onNewThread", "onSearchKeyDown", "onClearSearch"):
+            assert bar.count(handler + "=") == (source / mod.BAR).read_text(encoding="utf8").count(handler + "=") > 0
+        snapshot = {rel: (case / rel).read_bytes() for rel in mod.HASHES}
         mod.change(case, flags)
-        assert changed == target.read_bytes()
+        assert snapshot == {rel: (case / rel).read_bytes() for rel in mod.HASHES}
+        if option == "upgrade":
+            mod.change(case, {"purple"})
+            assert b"useDivisionStripe" in target.read_bytes()
+            mod.change(case, flags)
+            assert snapshot == {rel: (case / rel).read_bytes() for rel in mod.HASHES}
         mod.change(case, set())
         assert target.read_bytes() == original
         for rel, digest in mod.HASHES.items():
